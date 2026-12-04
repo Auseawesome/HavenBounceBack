@@ -10,6 +10,9 @@ var slime_release_sound: AudioStreamPlayer2D
 var slime_impact_sound: AudioStreamPlayer2D
 
 @export
+var cheesy_music_fade: AnimationPlayer
+
+@export
 var title_text: Theme
 
 @export
@@ -22,6 +25,7 @@ func _ready() -> void:
 	Globals.main = self
 	text_resize()
 	get_window().size_changed.connect(text_resize)
+	$CheesyMusic.play()
 
 const TARGET_ASPECT: float = 16.0/9.0
 
