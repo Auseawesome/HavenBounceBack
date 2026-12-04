@@ -8,10 +8,16 @@
 [ext_resource type="Texture2D" uid="uid://blm6agmctw57u" path="res://sprites/splattershot.png" id="6_5vw27"]
 [ext_resource type="Theme" uid="uid://bb7srgrcud2g4" path="res://themes/text_size/med_text.tres" id="6_272bh"]
 [ext_resource type="AudioStream" uid="uid://daljvurtp5ooc" path="res://mouse_click.mp3" id="8_5vw27"]
+[ext_resource type="AudioStream" uid="uid://dxo4kl0pr0wbj" path="res://slime_click.mp3" id="9_efxa6"]
+[ext_resource type="AudioStream" uid="uid://vi5bj30utt8j" path="res://slime_release.mp3" id="10_dg77c"]
+[ext_resource type="AudioStream" uid="uid://xag2n16m8miv" path="res://slime_impact.mp3" id="11_ycdy4"]
 
-[node name="Main" type="Node" unique_id=1726187915 node_paths=PackedStringArray("button_click_sound")]
+[node name="Main" type="Node" unique_id=1726187915 node_paths=PackedStringArray("button_click_sound", "slime_click_sound", "slime_release_sound", "slime_impact_sound")]
 script = ExtResource("1_lquwl")
 button_click_sound = NodePath("ButtonClick")
+slime_click_sound = NodePath("SlimeClicked")
+slime_release_sound = NodePath("SlimeReleased")
+slime_impact_sound = NodePath("SlimeImpact")
 title_text = ExtResource("3_7mycd")
 large_text = ExtResource("4_272bh")
 med_text = ExtResource("6_272bh")
@@ -74,3 +80,15 @@ script = ExtResource("3_h2yge")
 
 [node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=348373582]
 stream = ExtResource("8_5vw27")
+
+[node name="SlimeClicked" type="AudioStreamPlayer2D" parent="." unique_id=983709361]
+stream = ExtResource("9_efxa6")
+volume_db = 7.753
+
+[node name="SlimeReleased" type="AudioStreamPlayer2D" parent="." unique_id=23668173]
+stream = ExtResource("10_dg77c")
+volume_db = 4.077
+
+[node name="SlimeImpact" type="AudioStreamPlayer2D" parent="." unique_id=1934974672]
+stream = ExtResource("11_ycdy4")
+volume_db = 6.967

@@ -2,6 +2,12 @@ extends Node
 
 @export
 var button_click_sound: AudioStreamPlayer2D
+@export
+var slime_click_sound: AudioStreamPlayer2D
+@export
+var slime_release_sound: AudioStreamPlayer2D
+@export
+var slime_impact_sound: AudioStreamPlayer2D
 
 @export
 var title_text: Theme

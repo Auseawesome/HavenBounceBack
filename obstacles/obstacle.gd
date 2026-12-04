@@ -19,6 +19,8 @@ func on_collision(velocity: Vector2) -> int:
 	var damage_exp: float = Globals.traits.damage_exponent.get_value()
 	
 	$AnimationPlayer.play("wobble")
+	Globals.main.slime_impact_sound.pitch_scale = randf() * 0.3 + 0.7
+	Globals.main.slime_impact_sound.play()
 	
 	health -= pow(velocity.length() / 1024 * damage_factor, damage_exp)
 	$HealthBar.visible = true

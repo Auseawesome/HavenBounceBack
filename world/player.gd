@@ -64,6 +64,8 @@ func start_fling() -> void:
 	var mousePos = get_local_mouse_position()
 	
 	if mousePos.length_squared() < 10000:
+		Globals.main.slime_click_sound.pitch_scale = randf() * 0.3 + 0.7
+		Globals.main.slime_click_sound.play()
 		click_held = true
 		$DragMax.visible = true
 		$ArrowViewer.visible = true
@@ -89,6 +91,9 @@ func handle_fling() -> void:
 	update_label_text()
 	if remaining_flings < 0:
 		Globals.exit_level()
+	else:
+		Globals.main.slime_release_sound.pitch_scale = randf() * 0.3 + 0.7
+		Globals.main.slime_release_sound.play()
 
 func update_label_text() -> void:
 	$"Control/Label".text = "Flings Remaining: " + str(remaining_flings)
