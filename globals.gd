@@ -25,6 +25,7 @@ func add_skill_tree() -> void:
 	main.add_child(skill_tree)
 
 func enter_level() -> void:
+	main.button_click_sound.play()
 	Globals.skill_tree.prepare_traits()
 	
 	world = world_scene.instantiate()

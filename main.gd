@@ -1,6 +1,9 @@
 extends Node
 
 @export
+var button_click_sound: AudioStreamPlayer2D
+
+@export
 var title_text: Theme
 
 @export

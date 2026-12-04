@@ -173,6 +173,7 @@ func _on_skill_bought() -> bool:
 	skill.upgrade_skill()
 	Globals.current_points -= cost
 	skill_state_changed.emit()
+	Globals.main.button_click_sound.play()
 	return true
 
 func update_visibility() -> void:

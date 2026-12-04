@@ -7,9 +7,11 @@
 [ext_resource type="Theme" uid="uid://bcouhl16i72or" path="res://themes/text_size/large_text.tres" id="4_272bh"]
 [ext_resource type="Texture2D" uid="uid://blm6agmctw57u" path="res://sprites/splattershot.png" id="6_5vw27"]
 [ext_resource type="Theme" uid="uid://bb7srgrcud2g4" path="res://themes/text_size/med_text.tres" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://daljvurtp5ooc" path="res://mouse_click.mp3" id="8_5vw27"]
 
-[node name="Main" type="Node" unique_id=1726187915]
+[node name="Main" type="Node" unique_id=1726187915 node_paths=PackedStringArray("button_click_sound")]
 script = ExtResource("1_lquwl")
+button_click_sound = NodePath("ButtonClick")
 title_text = ExtResource("3_7mycd")
 large_text = ExtResource("4_272bh")
 med_text = ExtResource("6_272bh")
@@ -69,3 +71,6 @@ grow_horizontal = 0
 theme = ExtResource("6_272bh")
 text = "Skill Points: 0"
 script = ExtResource("3_h2yge")
+
+[node name="ButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=348373582]
+stream = ExtResource("8_5vw27")
