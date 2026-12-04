@@ -8,9 +8,13 @@ var slime_click_sound: AudioStreamPlayer2D
 var slime_release_sound: AudioStreamPlayer2D
 @export
 var slime_impact_sound: AudioStreamPlayer2D
+@export
+var nature_sound: AudioStreamPlayer2D
 
 @export
 var cheesy_music_fade: AnimationPlayer
+@export
+var nature_fade: AnimationPlayer
 
 @export
 var title_text: Theme

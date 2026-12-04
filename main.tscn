@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://vi5bj30utt8j" path="res://slime_release.mp3" id="10_dg77c"]
 [ext_resource type="AudioStream" uid="uid://xag2n16m8miv" path="res://slime_impact.mp3" id="11_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://bx40lxs0uf1py" path="res://cheesy_music.mp3" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://bv86bnvrdf0ce" path="res://nature_noise.mp3" id="13_ycdy4"]
 
 [sub_resource type="Animation" id="Animation_dg77c"]
 length = 0.001
@@ -49,13 +50,51 @@ _data = {
 &"fade": SubResource("Animation_ycdy4")
 }
 
-[node name="Main" type="Node" unique_id=1726187915 node_paths=PackedStringArray("button_click_sound", "slime_click_sound", "slime_release_sound", "slime_impact_sound", "cheesy_music_fade")]
+[sub_resource type="Animation" id="Animation_w48qg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NatureNoise:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.367]
+}
+
+[sub_resource type="Animation" id="Animation_vivmo"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NatureNoise:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.367, -80.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2cqfq"]
+_data = {
+&"RESET": SubResource("Animation_w48qg"),
+&"fade_in": SubResource("Animation_vivmo")
+}
+
+[node name="Main" type="Node" unique_id=1726187915 node_paths=PackedStringArray("button_click_sound", "slime_click_sound", "slime_release_sound", "slime_impact_sound", "nature_sound", "cheesy_music_fade", "nature_fade")]
 script = ExtResource("1_lquwl")
 button_click_sound = NodePath("ButtonClick")
 slime_click_sound = NodePath("SlimeClicked")
 slime_release_sound = NodePath("SlimeReleased")
 slime_impact_sound = NodePath("SlimeImpact")
+nature_sound = NodePath("NatureNoise")
 cheesy_music_fade = NodePath("CheesyMusicFade")
+nature_fade = NodePath("NatureFade")
 title_text = ExtResource("3_7mycd")
 large_text = ExtResource("4_272bh")
 med_text = ExtResource("6_272bh")
@@ -137,3 +176,10 @@ volume_db = 6.967
 
 [node name="CheesyMusicFade" type="AnimationPlayer" parent="." unique_id=1542596902]
 libraries/ = SubResource("AnimationLibrary_w48qg")
+
+[node name="NatureNoise" type="AudioStreamPlayer2D" parent="." unique_id=1825277338]
+stream = ExtResource("13_ycdy4")
+volume_db = 0.367
+
+[node name="NatureFade" type="AnimationPlayer" parent="." unique_id=1692102731]
+libraries/ = SubResource("AnimationLibrary_2cqfq")

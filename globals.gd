@@ -27,6 +27,8 @@ func add_skill_tree() -> void:
 func enter_level() -> void:
 	main.button_click_sound.play()
 	Globals.skill_tree.prepare_traits()
+	main.nature_sound.play()
+	main.nature_fade.play_backwards("fade_in")
 	
 	world = world_scene.instantiate()
 	main.add_child(world)
@@ -38,3 +40,4 @@ func exit_level() -> void:
 	world.queue_free()
 	add_skill_tree()
 	Globals.skill_points_label.position.y = 10
+	main.nature_fade.play("fade_in")
