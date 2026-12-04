@@ -137,6 +137,7 @@ func _on_button_pressed() -> void:
 		return
 	
 	Globals.skill_tree.update_skill_information(self)
+	Globals.main.button_click_sound.play()
 
 func dependencies_satisifed() -> bool:
 	if len(dependencies) == 0:
