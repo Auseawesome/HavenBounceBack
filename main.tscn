@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://caposkbeuktxv" path="res://themes/text_size/title_text.tres" id="3_7mycd"]
 [ext_resource type="Script" uid="uid://ck45l0w7jd4dt" path="res://ui/skill_tree/skill_points.gd" id="3_h2yge"]
 [ext_resource type="Theme" uid="uid://bcouhl16i72or" path="res://themes/text_size/large_text.tres" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://blm6agmctw57u" path="res://sprites/splattershot.png" id="6_5vw27"]
 [ext_resource type="Theme" uid="uid://bb7srgrcud2g4" path="res://themes/text_size/med_text.tres" id="6_272bh"]
 
 [node name="Main" type="Node" unique_id=1726187915]
@@ -22,25 +23,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ig7tw")
 
-[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=713369592]
+[node name="TextureRect" type="TextureRect" parent="MainMenu" unique_id=943571331]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.42352942)
-
-[node name="Title" type="Label" parent="MainMenu" unique_id=810347009]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("3_7mycd")
-text = "Splattershot: Send it!"
-horizontal_alignment = 1
+texture = ExtResource("6_5vw27")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Button" type="Button" parent="MainMenu" unique_id=744913905]
 layout_mode = 1
@@ -55,6 +47,9 @@ offset_right = 4.0
 offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(250, 0)
+offset_transform_visual_only = false
 theme = ExtResource("4_272bh")
 text = "Play Game!"
 
