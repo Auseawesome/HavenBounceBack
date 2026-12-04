@@ -18,6 +18,8 @@ func on_collision(velocity: Vector2) -> int:
 	var damage_factor: float = Globals.traits.damage_factor.get_value()
 	var damage_exp: float = Globals.traits.damage_exponent.get_value()
 	
+	$AnimationPlayer.play("wobble")
+	
 	health -= pow(velocity.length() / 1024 * damage_factor, damage_exp)
 	$HealthBar.visible = true
 	$ShowHealthTimer.start()

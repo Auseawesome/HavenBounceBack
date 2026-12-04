@@ -19,21 +19,21 @@ position = Vector2(0, -24)
 texture = ExtResource("2_30sw6")
 region_enabled = false
 
-[node name="Trunk" type="Sprite2D" parent="." index="1" unique_id=584456366]
-position = Vector2(0, -24)
+[node name="Trunk" type="Sprite2D" parent="Sprite2D" index="0" unique_id=584456366]
+z_index = -1
 texture = ExtResource("3_ue80c")
 region_rect = Rect2(0, 0, 64, 80)
 
-[node name="LeafLitter" type="Sprite2D" parent="." index="2" unique_id=236677500]
+[node name="LeafLitter" type="Sprite2D" parent="." index="1" unique_id=236677500]
 z_index = -1
 position = Vector2(0, -24)
 texture = ExtResource("4_bxqnj")
 region_rect = Rect2(0, 0, 64, 80)
 
-[node name="CollisionShape2D" parent="." index="3" unique_id=396573896]
+[node name="CollisionShape2D" parent="." index="2" unique_id=396573896]
 position = Vector2(0, 0)
 
-[node name="HealthBar" parent="." index="5" unique_id=1951282074]
+[node name="HealthBar" parent="." index="4" unique_id=1951282074]
 offset_top = -49.0
 offset_bottom = -17.0
 

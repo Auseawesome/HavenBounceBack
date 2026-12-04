@@ -1,16 +1,50 @@
 [gd_scene format=3 uid="uid://bqihy530r71g4"]
 
 [ext_resource type="Script" uid="uid://bpg0okh3h0ln7" path="res://obstacles/obstacle.gd" id="1_aubd6"]
-[ext_resource type="Material" uid="uid://cmwgbx15tsck4" path="res://materials/translucent_material.tres" id="1_h4oax"]
 [ext_resource type="Texture2D" uid="uid://li21tr03xfke" path="res://sprites/obstacles/Trees_rocks.png" id="2_vcivv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
 radius = 9.0
 height = 26.0
 
+[sub_resource type="Animation" id="Animation_51n1p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_h4oax"]
+resource_name = "wobble"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.05235988, 0.0, -0.05235988, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vhlsm"]
+_data = {
+&"RESET": SubResource("Animation_51n1p"),
+&"wobble": SubResource("Animation_h4oax")
+}
+
 [node name="Obstacle" type="StaticBody2D" unique_id=841894801]
 script = ExtResource("1_aubd6")
-obscured_material = ExtResource("1_h4oax")
 metadata/_custom_type_script = "uid://bpg0okh3h0ln7"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2041058344]
@@ -51,5 +85,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=187611237]
+libraries/ = SubResource("AnimationLibrary_vhlsm")
+speed_scale = 4.0
 
 [connection signal="timeout" from="ShowHealthTimer" to="." method="_on_show_health_timer_timeout"]
